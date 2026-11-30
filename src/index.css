@@ -1,0 +1,114 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700&display=swap');
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+/*
+  Mode gelap dipicu oleh atribut data-theme="dark" di <html>.
+  Dengan ini, kelas seperti dark:bg-surface bekerja mengikuti atribut tersebut.
+*/
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Token warna. Nilai dan rasio kontras ada di docs/DESIGN.md */
+:root {
+  color-scheme: light;
+  --page: #f6f7f4;
+  --surface: #ffffff;
+  --ink: #14201b;
+  --muted: #56635c;
+  --line: #d9ded8;
+  --brand: #1f6f5c;
+  --on-brand: #ffffff;
+  --star: #9a6200;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0e1411;
+  --surface: #151d19;
+  --ink: #e8efe9;
+  --muted: #9aa8a0;
+  --line: #26332d;
+  --brand: #4fb89b;
+  --on-brand: #0e1411;
+  --star: #f0b429;
+}
+
+/* Menghubungkan token ke Tailwind: sekarang ada bg-page, text-ink, border-line, dst. */
+@theme inline {
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-on-brand: var(--on-brand);
+  --color-star: var(--star);
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  background-color: var(--page);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+/* Satu-satunya animasi saat muat: konten Hero naik sedikit sambil muncul. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-rise {
+  animation: rise 0.6s ease-out both;
+}
+
+/* Pengguna yang mematikan animasi di sistemnya tidak akan melihat animasi. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Tautan atribusi peta harus terlihat sebagai tautan tanpa mengandalkan warna saja (WCAG). */
+.leaflet-control-attribution a {
+  text-decoration: underline;
+}
+
+/*
+  Peta mengikuti tema. Tile OpenStreetMap hanya tersedia versi terang, jadi di mode gelap
+  warnanya dibalik dengan filter CSS (marker dan popup ada di lapisan lain, tidak ikut berubah).
+*/
+:root[data-theme="dark"] .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) brightness(0.95) contrast(0.9);
+}
+
+.leaflet-container {
+  font-family: inherit;
+  background: var(--line);
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+:root[data-theme="dark"] .leaflet-control-attribution {
+  background: color-mix(in srgb, var(--page) 80%, transparent);
+  color: var(--muted);
+}
+
+:root[data-theme="dark"] .leaflet-control-attribution a {
+  color: var(--brand);
+}

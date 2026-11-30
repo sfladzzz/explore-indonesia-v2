@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Jelajahi destinasi wisata Indonesia: peta interaktif, biaya masuk, dan rating." />
+    <title>Explore Indonesia</title>
+    <script>
+      // Dijalankan sebelum halaman tampil supaya tidak ada kedipan terang-ke-gelap.
+      // Urutan: pilihan tersimpan, lalu pengaturan sistem.
+      (function () {
+        var theme = "light";
+        try {
+          var saved = localStorage.getItem("explore-indonesia:theme");
+          if (saved === "light" || saved === "dark") {
+            theme = saved;
+          } else if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+            theme = "dark";
+          }
+        } catch (e) {}
+        document.documentElement.setAttribute("data-theme", theme);
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
